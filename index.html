@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nurtay Kaziyev Portfolio</title>
+<meta name="description" content="Automation and robotics engineer in Kazakhstan: FANUC welding robots, PLCs, ROS 2, NVIDIA Isaac Sim and embedded hardware.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaziyev.github.io/">
+<meta property="og:title" content="Nurtay Kaziyev Portfolio">
+<meta property="og:description" content="Automation and robotics engineer in Kazakhstan: FANUC welding robots, PLCs, ROS 2, NVIDIA Isaac Sim and embedded hardware.">
+<meta property="og:image" content="https://kaziyev.github.io/aquila-3d.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: engineering datasheet — narrow reading column, project "sheets" with a spec table beside each image */
+:root{
+  --bg:#eef1f4; --paper:#ffffff; --ink:#14202c; --muted:#5a6876; --line:#d3dae1;
+  --accent:#d9771a; --accent-ink:#9a4f0a; --steel:#2c4a66; --chip:#e4eaf0;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --paper:#17212b; --ink:#e6edf3; --muted:#9aa9b7; --line:#2a3643;
+  --accent:#f0913a; --accent-ink:#f6b073; --steel:#8fb3d4; --chip:#22303d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --paper:#17212b; --ink:#e6edf3; --muted:#9aa9b7; --line:#2a3643;
+  --accent:#f0913a; --accent-ink:#f6b073; --steel:#8fb3d4; --chip:#22303d; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--steel);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+.label{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* hero */
+header.hero{padding-block:56px 36px;border-bottom:1px solid var(--line)}
+.hero .label{color:var(--accent-ink)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.01em;margin-top:10px}
+.hero .role{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--muted);margin-top:10px;max-width:46rem}
+.contacts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:var(--mono);font-size:.88rem}
+.contacts span,.contacts a{white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.fact{background:var(--paper);padding:14px 16px}
+.fact b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.fact span{font-size:.85rem;color:var(--muted)}
+
+section{padding-block:44px 8px}
+section > h2{font-size:1.6rem;font-weight:700;display:flex;align-items:baseline;gap:12px}
+section > h2 .label{font-size:.72rem}
+.intro{color:var(--muted);max-width:44rem;margin:8px 0 0}
+
+/* project sheets */
+.sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--paper);border:1px solid var(--line);margin-top:22px}
+.sheet.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sheet.flip figure{order:2}
+.sheet figure{margin:0;background:#0b0f14;display:flex;align-items:center;justify-content:center;min-height:260px;border-right:1px solid var(--line)}
+.sheet.flip figure{border-right:0;border-left:1px solid var(--line)}
+.sheet figure img{width:100%;height:100%;max-height:520px;object-fit:contain;display:block}
+.sheet figure.light{background:#fff}
+/* swipeable gallery: photos first, demo video last */
+.sheet figure.gallery{min-width:0}
+.gallery .frame{position:relative;width:100%;min-width:0}
+.gallery .track{display:flex;width:100%;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery .track::-webkit-scrollbar{display:none}
+.gallery .track:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gallery .slide{flex:0 0 100%;min-width:0;aspect-ratio:1/1;max-width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.sheet .gallery .slide img{width:100%;height:100%;max-height:none;object-fit:cover}
+.gallery .slide video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;background:#000}
+.gallery .vcap{font-family:var(--mono);font-size:.74rem;color:rgba(255,255,255,.72);margin:0;padding:0 12px;text-align:center}
+.gallery .nav{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(10,14,20,.72);color:#fff;font:600 1.3rem/1 var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 2px}
+.gallery .nav.prev{left:10px}.gallery .nav.next{right:10px}
+.gallery .nav:hover,.gallery .nav:focus-visible{background:var(--accent);border-color:var(--accent);outline:none}
+.gallery .nav:disabled{opacity:0;pointer-events:none}
+.gallery .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.gallery .dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gallery .dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(10,14,20,.5)}
+.gallery .dots button.vid::before{width:0;height:0;border-radius:0;background:none;box-shadow:none;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent rgba(255,255,255,.5)}
+.gallery .dots button[aria-current="true"]::before{background:#fff}
+.gallery .dots button.vid[aria-current="true"]::before{background:none;border-left-color:#fff}
+.gallery .dots button:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+.sheet .body{padding:24px 26px;min-width:0}
+.sheet h3{font-size:1.35rem;font-weight:700;margin-top:6px}
+.sheet p{margin:10px 0 0}
+.sheet ul{margin:12px 0 0;padding-left:1.1rem}
+.sheet li{margin:4px 0}
+.spec{width:100%;border-collapse:collapse;margin-top:16px;font-size:.86rem}
+.spec th,.spec td{text-align:left;padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+.spec th{font-family:var(--mono);font-weight:500;color:var(--muted);width:34%;padding-right:12px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-family:var(--mono);font-size:.74rem;background:var(--chip);padding:3px 8px;border-radius:3px}
+.more{display:inline-block;margin-top:14px;font-size:.9rem;font-weight:600}
+.result{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin-top:14px;font-weight:500}
+
+/* smaller projects */
+.minor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.mcard{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.mcard video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#0b0f14}
+.mcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0b0f14}
+.mcard .ph{aspect-ratio:16/9;background:var(--chip);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.8rem;color:var(--muted);text-align:center;padding:12px}
+.mcard div.t{padding:16px 18px}
+.mcard h3{font-size:1.05rem;font-weight:700}
+.mcard p{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+
+/* experience timeline */
+.timeline{margin-top:20px;border-left:2px solid var(--line);padding-left:22px;display:grid;gap:22px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--steel)}
+.job.now::before{background:var(--accent);border-color:var(--accent)}
+.job .when{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.job h3{font-size:1.1rem;font-weight:700;margin-top:2px}
+.job .org{color:var(--muted)}
+.job ul{margin:8px 0 0;padding-left:1.1rem}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.skill{background:var(--paper);padding:16px 18px;min-width:0}
+.skill h3{font-family:var(--mono);font-size:.76rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.skill p{margin:8px 0 0;font-size:.93rem}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.box{background:var(--paper);border:1px solid var(--line);padding:18px 20px;min-width:0}
+.box h3{font-size:1.05rem;font-weight:700}
+.box ul{margin:8px 0 0;padding-left:1.1rem}
+.box li{margin:6px 0}
+
+footer{margin-top:52px;border-top:1px solid var(--line);padding-block:26px 40px;color:var(--muted);font-size:.9rem}
+
+
+.media{position:relative;display:block;width:100%;height:100%;color:#fff;text-decoration:none}
+.sheet figure .media{display:flex;align-items:center;justify-content:center}
+.playbtn{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,14,20,.72);border:2px solid rgba(255,255,255,.85)}
+.playbtn::after{content:"";position:absolute;left:26px;top:19px;border-style:solid;border-width:13px 0 13px 20px;border-color:transparent transparent transparent #fff}
+.cap{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:.74rem;background:rgba(10,14,20,.78);color:#fff;padding:4px 8px;border-radius:3px}
+.media:hover .playbtn,.media:focus-visible .playbtn{background:var(--accent);border-color:var(--accent)}
+.media:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:820px){
+  .sheet,.sheet.flip{grid-template-columns:1fr}
+  .sheet.flip figure{order:0;border-left:0}
+  .sheet figure{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+  .sheet figure img{max-height:420px}
+  .minor,.skills{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:540px){
+  .minor,.skills,.cols{grid-template-columns:1fr}
+  .sheet .body{padding:20px 18px}
+}
+@media (prefers-reduced-motion:no-preference){a{transition:color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="label">Automation &amp; Robotics Engineer · Portfolio 2026</div>
+  <h1>Nurtay Kaziyev</h1>
+  <p class="role">Industrial programming engineer working with FANUC welding robots, PLCs, ROS 2 and embedded hardware, from a 6-robot production cell to a 4-layer PCB.</p>
+  <div class="contacts">
+    <span>Almaty / Atyrau, Kazakhstan</span>
+    <span>nurtaykaziev1@gmail.com</span>
+    <span>+7 707 900 2845</span>
+    <a href="https://www.linkedin.com/in/nurtay-kaziyev/" target="_blank" rel="noopener">linkedin.com/in/nurtay-kaziyev</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>100/100</b><span>Diploma project score, KBTU 2026</span></div>
+    <div class="fact"><b>ICMR 2026</b><span>Co-authored conference paper</span></div>
+    <div class="fact"><b>6 robots</b><span>FANUC welding cell I support</span></div>
+    <div class="fact"><b>154 parts</b><span>4-layer drone board in KiCad</span></div>
+  </div>
+</header>
+
+<section id="projects">
+  <h2>Featured work <span class="label">5 projects</span></h2>
+  <p class="intro">Each sheet lists the hardware, software and results. Videos for most of them are on my LinkedIn.</p>
+
+  <article class="sheet">
+    <figure><img src="kuka.jpg" alt="KUKA welding robot with a boiler on a positioner at the KELET plant" loading="lazy"></figure>
+    <div class="body">
+      <div class="label">Industry · 2026 – present</div>
+      <h3>Robotic welding: FANUC cell and KUKA internship</h3>
+      <p>At the Atyrau Wagon-Building Plant I keep a six-robot FANUC welding cell running. I was trained by the Slovenian integrator VIRS and now work with them and the FANUC specialist.</p>
+      <ul>
+        <li>Edit TP welding programs: weave patterns, weld procedures and schedules, multi-pass offsets, touch sensing between robots.</li>
+        <li>Tune FUJI-CAM laser seam finding and real-time tracking so the weld follows the joint.</li>
+        <li>Diagnose alarms (SRVO-050 collision, SRVO-003/004/233, SYST) and cell faults on the Beckhoff panel; collect diagnostic logs for FANUC.</li>
+        <li>Wrote 3 illustrated reports covering 10+ open issues, including a positioner safety hazard.</li>
+      </ul>
+      <table class="spec">
+        <tr><th>Controller</th><td>FANUC R-30iB Plus, ArcTool (MIG/MAG)</td></tr>
+        <tr><th>Sensor</th><td>Servo-Robot FUJI-CAM laser seam tracker</td></tr>
+        <tr><th>Cell</th><td>6 robots, end-wall stand, side-wall positioners, Beckhoff HMI</td></tr>
+        <tr><th>Earlier</th><td>KUKA arm, boiler welding, KELET plant (05–07/2026)</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="sheet flip">
+    <figure class="gallery" aria-roledescription="carousel" aria-label="Mobile robot photos and demo video">
+      <div class="frame">
+      <div class="track" tabindex="0" aria-label="Swipe or use the arrow keys">
+        <div class="slide" aria-label="Photo 1 of 3"><img src="amr-photo1.jpg" alt="The autonomous mobile robot on the lab floor: aluminium-profile chassis, lidar on top, a 3D printer build plate on its deck and an AprilTag docking marker ahead" width="1000" height="1000"></div>
+        <div class="slide" aria-label="Photo 2 of 3"><img src="amr-photo2.jpg" alt="The robot parked beside the 3D printer station, inside its aluminium guide rails, with an AprilTag marker on the box behind" width="1000" height="1000" loading="lazy"></div>
+        <div class="slide" aria-label="Photo 3 of 3"><img src="amr-photo3.jpg" alt="A wider view of the 3D printer station and the robot in the lab" width="1000" height="1000" loading="lazy"></div>
+        <div class="slide" aria-label="Demo video">
+          <video src="amr.mp4" poster="amr-video.jpg" controls playsinline preload="metadata" aria-label="Lab demo video of the mobile robot moving between the 3D printer station and the conveyor"></video>
+          <p class="vcap">Lab demo · 2:56 · printer station to conveyor</p>
+        </div>
+      </div>
+      <button class="nav prev" type="button" aria-label="Previous" disabled>&#8249;</button>
+      <button class="nav next" type="button" aria-label="Next">&#8250;</button>
+      <div class="dots">
+        <button type="button" aria-label="Photo 1" aria-current="true"></button>
+        <button type="button" aria-label="Photo 2"></button>
+        <button type="button" aria-label="Photo 3"></button>
+        <button type="button" class="vid" aria-label="Demo video"></button>
+      </div>
+      </div>
+    </figure>
+    <div class="body">
+      <div class="label">Diploma project · 2025 – 2026 · team of 4</div>
+      <h3>Autonomous mobile robot for additive manufacturing</h3>
+      <p>A warehouse robot that collects parts from several 3D printers, takes them to storage, loads and unloads containers, and starts the next cycle without an operator.</p>
+      <ul>
+        <li>Navigation on ROS 2 Humble with SLAM, Nav2 and dynamic obstacle avoidance.</li>
+        <li>Digital twin and tests in NVIDIA Isaac Sim, visualization in RViz.</li>
+        <li>Localization from 3D lidar, Intel RealSense D435i and IMU; precise docking on AprilTag markers.</li>
+        <li>Siemens S7-1500 and Intel NUC exchange data over OPC UA; PLC/HMI controls the logic.</li>
+      </ul>
+      <p class="result">Defended on 2 June 2026 with 100/100. Earlier version took 3rd place in the KBTU course project competition, with Schneider Electric Kazakhstan on the jury.</p>
+      <div class="tags"><span>ROS 2</span><span>Nav2</span><span>Isaac Sim</span><span>S7-1500</span><span>OPC UA</span><span>LiDAR</span><span>AprilTag</span></div>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <figure><img src="go2.jpg" alt="Unitree Go2 robot walking toward a red target cube in NVIDIA Isaac Lab" loading="lazy"></figure>
+    <div class="body">
+      <div class="label">Research · ICMR 2026, Nazarbayev University</div>
+      <h3>CommandNet for target pursuit</h3>
+      <p>A Unitree Go2 walks to a target cube in NVIDIA Isaac Lab. The walking policy stays frozen. We train only a small network on top (about 5,000 parameters) that outputs two numbers: forward speed and turn rate.</p>
+      <ul>
+        <li>First copy the hand-written controller (imitation learning), then improve it with reinforcement learning.</li>
+        <li>Keep the reward simple; longer training alone did not help.</li>
+      </ul>
+      <table class="spec">
+        <tr><th>First version</th><td>&lt; 10% of episodes reach the target</td></tr>
+        <tr><th>Baseline</th><td>61% (hand-written controller)</td></tr>
+        <tr><th>Final</th><td>69%, and stops closer to the target</td></tr>
+        <tr><th>Authors</th><td>A. Abdimalik, N. Kaziyev, I. Muhammad (KBTU)</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="sheet flip">
+    <figure><img src="aquila-3d.jpg" alt="3D render of the top side of the Aquila drone board in KiCad, with the ESP32-S3 module, GNSS module, SMA connector and all other parts modelled" width="1027" height="828" loading="lazy"></figure>
+    <div class="body">
+      <div class="label">Hardware · KiCad · 2026</div>
+      <h3>Aquila: GNSS drone electronics board</h3>
+      <p>A 4-layer flight electronics board for a drone, with satellite positioning, its own sensor set and power stages.</p>
+      <table class="spec">
+        <tr><th>MCU</th><td>ESP32-S3-WROOM-1</td></tr>
+        <tr><th>GNSS</th><td>u-blox MAX-M10S</td></tr>
+        <tr><th>Sensors</th><td>Bosch BMI323 IMU, BMP585 barometer, BMM350 magnetometer</td></tr>
+        <tr><th>Power</th><td>Battery input, buck converters, USB-C with ESD protection</td></tr>
+        <tr><th>Size</th><td>154 components, 4 copper layers, GND plane on In1</td></tr>
+      </table>
+      <p class="result">Routing complete with 0 unconnected nets and 0 schematic mismatches; Gerber files ready for fabrication.</p>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <figure><img src="manual.jpg" alt="Cover of the Robotics in Manufacturing I course manual, KBTU 2026" loading="lazy"></figure>
+    <div class="body">
+      <div class="label">Teaching · KBTU · 2026</div>
+      <h3>Course manual: Fusion 360 to ROS 2</h3>
+      <p>Co-authored manual for the Robotics in Manufacturing course. It walks students through the whole path from a CAD model to a robot they can drive in simulation.</p>
+      <ul>
+        <li>Design a robot in Autodesk Fusion 360.</li>
+        <li>Export it to URDF and import it into NVIDIA Isaac Sim.</li>
+        <li>Control it through ROS 2 topics.</li>
+      </ul>
+      <div class="tags"><span>Fusion 360</span><span>URDF</span><span>Isaac Sim</span><span>ROS 2</span></div>
+    </div>
+  </article>
+</section>
+
+<section id="earlier">
+  <h2>More projects</h2>
+  <div class="minor">
+    <div class="mcard">
+      <video src="lighting.mp4" poster="lighting.jpg" controls playsinline preload="metadata" aria-label="Smart lighting demo: LED strip turns on when a hand comes close"></video>
+      <div class="t"><h3>Smart lighting</h3><p>ESP32 and an ultrasonic sensor switch an LED strip on when a hand comes within 1 m. An Android app sets color, brightness and modes.</p></div>
+    </div>
+    <div class="mcard">
+      <video src="humanoid.mp4" poster="humanoid.jpg" controls playsinline preload="metadata" aria-label="Humanoid robot walking in NVIDIA Isaac Sim after PPO training"></video>
+      <div class="t"><h3>Humanoid walking with PPO</h3><p>Trained a humanoid robot to walk in NVIDIA Isaac Sim with a reinforcement learning policy (PPO).</p></div>
+    </div>
+    <div class="mcard">
+      <video src="shelf.mp4" poster="shelf.jpg" controls playsinline preload="metadata" aria-label="3D printer farm shelf with LED lighting changing color"></video>
+      <div class="t"><h3>3D printer farm lighting control</h3><p>ESP32-S3 controls the LED lighting of a 3D printer rack: color, brightness and modes.</p></div>
+    </div>
+    <div class="mcard">
+      <video src="matrix.mp4" poster="matrix.jpg" controls playsinline preload="metadata" aria-label="RGB LED matrix panel playing an image from a Raspberry Pi"></video>
+      <div class="t"><h3>LED matrix video player</h3><p>RGB LED matrix panel driven by a Raspberry Pi that can play any video.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="timeline">
+    <div class="job now">
+      <div class="when">08/2026 – present · Atyrau</div>
+      <h3>Industrial Programming Engineer</h3>
+      <div class="org">Atyrau Wagon-Building Plant</div>
+    </div>
+    <div class="job">
+      <div class="when">05/2026 – 07/2026</div>
+      <h3>Intern, robotic welding</h3>
+      <div class="org">KELET, pump and boiler manufacturer</div>
+    </div>
+    <div class="job">
+      <div class="when">10/2025 – 07/2026 · Almaty</div>
+      <h3>Robotics Laboratory Engineer</h3>
+      <div class="org">Kazakh-British Technical University</div>
+      <ul><li>Maintained lab equipment, helped students with motors and drives, taught ESP32 basics. Earlier as lab assistant: Fusion 360 parts, AutoCAD schematics, PLC programming.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><h3>Industrial robots</h3><p>FANUC R-30iB Plus / ArcTool (TP), FUJI-CAM seam tracking, multi-pass welding, touch sensing, KUKA, Beckhoff panels</p></div>
+    <div class="skill"><h3>PLC &amp; automation</h3><p>Siemens S7-1500, Schneider Modicon M340 (IEC 61131-3: LD, ST, FBD), OPC UA, Modbus RTU, TCP/IP, PID</p></div>
+    <div class="skill"><h3>Robotics software</h3><p>ROS 2 Humble (Nav2, SLAM, action servers), NVIDIA Isaac Sim / Isaac Lab, URDF, RViz, reinforcement learning</p></div>
+    <div class="skill"><h3>Embedded</h3><p>ESP32 / ESP32-S3, STM32 (ARM), ATmega328P, Raspberry Pi; UART, I2C, SPI, ADC; Kalman filtering</p></div>
+    <div class="skill"><h3>PCB &amp; CAD</h3><p>KiCad (4-layer, DRC/ERC, Gerber), Fusion 360, AutoCAD</p></div>
+    <div class="skill"><h3>Programming</h3><p>C, C++, Python</p></div>
+  </div>
+</section>
+
+<section id="more">
+  <h2>Awards, certificates and education</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Awards &amp; activities</h3>
+      <ul>
+        <li>Diploma project graded 100/100, KBTU, June 2026</li>
+        <li>3rd place, KBTU course project competition (sorting mobile robot)</li>
+        <li>INFOMATRIX 2026: jury member and organizer of the Arduino hackathon</li>
+        <li>ITFest 2024 and 2025: mentor and assistant referee, robotics track</li>
+        <li>Electric Pro, 1-month course in electrical installation and safety (09/2026)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Education &amp; languages</h3>
+      <ul>
+        <li><b>Kazakh-British Technical University</b>, BSc Automation and Control, 2023 – 2026</li>
+        <li><b>APEC PetroTechnic</b>, Automation and Control, 2019 – 2023</li>
+        <li>Kazakh (native), Russian (fluent), English (intermediate)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Open to roles in industrial automation, process control and robotics. Contact: nurtaykaziev1@gmail.com · +7 707 900 2845 · <a href="https://www.linkedin.com/in/nurtay-kaziyev/recent-activity/all/" target="_blank" rel="noopener">project videos on LinkedIn</a>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.gallery').forEach(function (fig) {
+  var track = fig.querySelector('.track');
+  var slides = Array.prototype.slice.call(track.children);
+  var dots = Array.prototype.slice.call(fig.querySelectorAll('.dots button'));
+  var prev = fig.querySelector('.prev'), next = fig.querySelector('.next');
+  var video = fig.querySelector('video');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var last = slides.length - 1, cur = 0, raf = 0;
+  function show(i) {
+    cur = i;
+    prev.disabled = i === 0;
+    next.disabled = i === last;
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    if (video && i !== last && !video.paused) video.pause();
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(last, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
+    show(i);
+  }
+  track.addEventListener('scroll', function () {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (i !== cur) show(i);
+    });
+  }, { passive: true });
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  });
+});
+</script>
+</body>
+</html>
